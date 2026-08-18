@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 | Portfolio</title>
+    <!-- 공통 스타일시트 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 인터랙티브 배경 오브젝트 -->
+    <div class="interactive-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- 상단 네비게이션 바 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">KIM MIRAE</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 메인 히어로 섹션 -->
+    <main class="hero-container">
+        <div class="hero-content">
+            <!-- 프로필 이미지 -->
+            <div class="profile-wrapper">
+                <img src="kim-mirae.png" alt="김미래 프로필" class="profile-img">
+            </div>
+
+            <!-- 타이핑 애니메이션 텍스트 영역 -->
+            <div class="typing-container">
+                <h1 class="typing-text"></h1>
+                <span class="cursor">|</span>
+            </div>
+            
+            <p class="sub-text">AI 마케팅 & 업무 프로세스 자동화 전문가</p>
+            
+            <div class="cta-buttons">
+                <a href="about.html" class="btn btn-primary">About Me</a>
+                <a href="works.html" class="btn btn-outline">Projects</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 자바스크립트: 타이핑 효과 & 배경 마우스 반응 -->
+    <script>
+        // 1. 한 글자씩 써지는 타이핑 효과
+        const text = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+        const typingTextElement = document.querySelector('.typing-text');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                typingTextElement.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 80); // 타이핑 속도 (ms)
+            }
+        }
+
+        // 페이지 로드 후 타이핑 시작
+        window.addEventListener('DOMContentLoaded', typeWriter);
+
+        // 2. 마우스 위치에 따른 배경 오브젝트 반응 인터랙션
+        const orbs = document.querySelectorAll('.glow-orb');
+        
+        window.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+
+            orbs.forEach((orb, i) => {
+                const speed = (i + 1) * 20;
+                const x = (mouseX - 0.5) * speed;
+                const y = (mouseY - 0.5) * speed;
+                orb.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

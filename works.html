@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Works | 김미래 Portfolio</title>
+    <!-- 공통 스타일시트 연결 -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* works.html 전용 세부 스타일 */
+        .works-container {
+            width: 100%;
+            max-width: 1100px;
+            padding: 7rem 2rem 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .works-header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .works-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .works-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* 프로젝트 카드 그리드 (3개 가로 배치) */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            width: 100%;
+        }
+
+        /* 프로젝트 카드 스타일 */
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 마우스 호버 시: 상단 이동 + 올리브 글로우 테두리 */
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-olive);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4),
+                        0 0 20px var(--accent-olive-glow);
+        }
+
+        .card-category {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-olive);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            word-break: keep-all;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.8rem;
+            flex-grow: 1;
+        }
+
+        /* 핵심 성과 강조 배지 */
+        .card-impact {
+            background: rgba(154, 179, 65, 0.12);
+            border-left: 3px solid var(--accent-olive);
+            padding: 0.8rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.8rem;
+        }
+
+        .impact-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .impact-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent-olive);
+        }
+
+        .card-action {
+            margin-top: auto;
+        }
+
+        .btn-detail {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 0.75rem 0;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           모달(Modal) 팝업창 스타일
+           ========================================================================== */
+        /* 반투명 검은색 배경 레이어 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        /* 활성화 상태의 모달 */
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 모달 대화상자 (다크모드 + 올리브 테두리) */
+        .modal-content {
+            background: var(--card-bg);
+            border: 1.5px solid var(--accent-olive);
+            box-shadow: 0 0 30px var(--accent-olive-glow), 0 20px 40px rgba(0,0,0,0.6);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 550px;
+            padding: 2.5rem;
+            position: relative;
+            transform: scale(0.85);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        /* 닫기 (X) 버튼 */
+        .modal-close {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-olive);
+        }
+
+        .modal-category {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-olive);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.2rem;
+            padding-right: 2rem;
+        }
+
+        .modal-body {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-impact-box {
+            background: rgba(154, 179, 65, 0.1);
+            border-left: 4px solid var(--accent-olive);
+            padding: 1rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .modal-impact-box strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-impact-box span {
+            color: var(--accent-olive);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* 반응형 설정 */
+        @media (max-width: 992px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .works-container {
+                padding: 6rem 1.5rem 3rem;
+            }
+            .modal-content {
+                padding: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 인터랙티브 배경 오브젝트 -->
+    <div class="interactive-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- 상단 네비게이션 바 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">KIM MIRAE</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html" class="active">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="works-container">
+        <div class="works-header">
+            <h1 class="works-title">Featured Projects</h1>
+            <p class="works-subtitle">AI 기술과 데이터 분석을 결합하여 만들어낸 핵심 성과들입니다.</p>
+        </div>
+
+        <!-- 프로젝트 카드 3개 가로 그리드 -->
+        <div class="projects-grid">
+
+            <!-- 프로젝트 1: 마케팅 -->
+            <article class="project-card">
+                <div>
+                    <span class="card-category">Marketing</span>
+                    <h2 class="card-title">AI 활용 개인화 타겟 광고 캠페인</h2>
+                    <p class="card-desc">
+                        고객 행동 데이터를 AI로 분석하여 맞춤형 타겟팅 메시지를 자동 생성하고 운영한 마케팅 프로젝트입니다.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-impact">
+                        <span class="impact-label">핵심 성과</span>
+                        <span class="impact-value">클릭률 20% 상승</span>
+                    </div>
+                    <div class="card-action">
+                        <button class="btn btn-outline btn-detail" 
+                                data-title="AI 활용 개인화 타겟 광고 캠페인"
+                                data-category="Marketing"
+                                data-desc="고객 세그먼트 데이터와 구매 이력을 기반으로 생성형 AI를 활용하여 맞춤형 광고 카피와 이미지 세트를 실시간 자동 생성했습니다. 이를 통해 타겟 고객별 전환율을 대폭 끌어올렸습니다."
+                                data-impact="클릭률(CTR) 20% 상승 및 ROAS 35% 개선">
+                            자세히 보기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 프로젝트 2: 자동화 -->
+            <article class="project-card">
+                <div>
+                    <span class="card-category">Automation</span>
+                    <h2 class="card-title">파이썬 기반 보고서 자동 생성 봇 개발</h2>
+                    <p class="card-desc">
+                        반복적인 일간/주간 마케팅 보고서 작성 프로세스를 Python으로 자동화하여 업무 효율성을 극대화했습니다.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-impact">
+                        <span class="impact-label">핵심 성과</span>
+                        <span class="impact-value">업무 시간 50% 단축</span>
+                    </div>
+                    <div class="card-action">
+                        <button class="btn btn-outline btn-detail"
+                                data-title="파이썬 기반 보고서 자동 생성 봇 개발"
+                                data-category="Automation"
+                                data-desc="여러 채널에서 수집되는 일간/주간 마케팅 지표 데이터를 Python 스크립트로 자동으로 연동 및 정제하고, PPT 및 Excel 형태의 일관된 성과 보고서로 자동 가공하는 시스템을 구축했습니다."
+                                data-impact="주간 리포팅 업무 시간 50% 단축">
+                            자세히 보기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 프로젝트 3: 분석 -->
+            <article class="project-card">
+                <div>
+                    <span class="card-category">Data Analysis</span>
+                    <h2 class="card-title">KOSPI 시황 데이터 시각화 대시보드 제작</h2>
+                    <p class="card-desc">
+                        실시간 증시 데이터 및 주요 지표를 직관적으로 파악할 수 있도록 데이터 시각화 대시보드를 구축했습니다.
+                    </p>
+                </div>
+                <div>
+                    <div class="card-impact">
+                        <span class="impact-label">핵심 성과</span>
+                        <span class="impact-value">대시보드 구축 및 시각화 완료</span>
+                    </div>
+                    <div class="card-action">
+                        <button class="btn btn-outline btn-detail"
+                                data-title="KOSPI 시황 데이터 시각화 대시보드 제작"
+                                data-category="Data Analysis"
+                                data-desc="Tableau 및 Python 시각화 라이브러리를 활용하여 실시간 KOSPI 증시 데이터, 종목별 변동 추이, 시장 동향 지표를 한눈에 모니터링할 수 있는 대시보드를 구현했습니다."
+                                data-impact="실시간 증시 데이터 통합 시각화 완료">
+                            자세히 보기
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- 모달 팝업 구조 -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn">&times;</button>
+            <div class="modal-category" id="modalCategory">Category</div>
+            <h2 class="modal-title" id="modalTitle">Project Title</h2>
+            <p class="modal-body" id="modalDesc">Project Detailed Description</p>
+            <div class="modal-impact-box">
+                <strong>핵심 성과 Summary</strong>
+                <span id="modalImpact">Impact Value</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 자바스크립트: 모달 제어 및 배경 마우스 반응 -->
+    <script>
+        // 1. 모달 팝업 제어 기능
+        const modalOverlay = document.getElementById('projectModal');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalImpact = document.getElementById('modalImpact');
+        const detailButtons = document.querySelectorAll('.btn-detail');
+
+        // '자세히 보기' 버튼 클릭 시 모달 열기
+        detailButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const title = button.getAttribute('data-title');
+                const category = button.getAttribute('data-category');
+                const desc = button.getAttribute('data-desc');
+                const impact = button.getAttribute('data-impact');
+
+                modalCategory.textContent = category;
+                modalTitle.textContent = title;
+                modalDesc.textContent = desc;
+                modalImpact.textContent = impact;
+
+                modalOverlay.classList.add('active');
+            });
+        });
+
+        // 닫기(X) 버튼 클릭 시 모달 닫기
+        modalCloseBtn.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+        });
+
+        // 모달 바깥 (배경) 영역 클릭 시 모달 닫기
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+            }
+        });
+
+        // 2. 배경 인터랙션 (마우스 이동에 따른 배경 오브젝트 위치 변경)
+        const orbs = document.querySelectorAll('.glow-orb');
+        window.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+
+            orbs.forEach((orb, i) => {
+                const speed = (i + 1) * 15;
+                const x = (mouseX - 0.5) * speed;
+                const y = (mouseY - 0.5) * speed;
+                orb.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
